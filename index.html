@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA — Premium Glassmorphism Music Player</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hidden HTML5 Audio Element for Core Playback -->
+  <audio id="audioPlayer" preload="auto"></audio>
+
+  <!-- Ambient Glowing Animated Background Orbs -->
+  <div class="ambient-background">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Main Application Container -->
+  <div class="app-wrapper">
+    
+    <!-- Top Header Bar -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <span class="brand-name">AURA<span class="brand-accent">SOUND</span></span>
+      </div>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search songs, artists..." autocomplete="off">
+        </div>
+        <div class="user-badge" title="Hi-Fi Audio Active">
+          <span class="badge-dot"></span>
+          <span class="badge-text">24-BIT / 96KHZ HI-RES</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Player Card (Glassmorphism 2-Column Grid) -->
+    <div class="player-grid">
+      
+      <!-- Left Column: Main Player Showcase & Controls -->
+      <section class="player-main-card">
+        
+        <!-- Category & Audio Quality Tag -->
+        <div class="track-header-meta">
+          <span class="category-badge" id="categoryBadge">SYNTHWAVE • RETROWAVE</span>
+          <div class="track-actions-top">
+            <button class="icon-btn-ghost favorite-btn" id="favoriteBtn" title="Add to Favorites (F)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span class="like-burst" id="likeBurst" aria-hidden="true"></span>
+            <button class="icon-btn-ghost" id="optionsBtn" title="More Options">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="12" cy="5" r="1"></circle>
+                <circle cx="12" cy="19" r="1"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Large Album Artwork Showcase -->
+        <div class="artwork-container">
+          <div class="vinyl-glow"></div>
+          <div class="artwork-card" id="artworkCard">
+            <img id="mainAlbumArt" src="assets/album1.png" alt="Album Cover Artwork" class="album-img">
+            <div class="artwork-overlay">
+              <div class="playing-pulse">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Song Metadata -->
+        <div class="track-info">
+          <h1 class="song-title" id="songTitle">Midnight City Lights</h1>
+          <p class="artist-name" id="artistName">Neon Dreams ft. Synthia</p>
+        </div>
+
+        <!-- Horizontal Progress Bar Section -->
+        <div class="progress-section">
+          <div class="progress-container" id="progressContainer">
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+              <div class="progress-handle" id="progressHandle" style="left: 0%;"></div>
+            </div>
+          </div>
+          <div class="time-display">
+            <span class="current-time" id="currentTime">00:00</span>
+            <span class="remaining-time" id="remainingTime">-00:15</span>
+            <span class="total-duration" id="totalDuration">00:15</span>
+          </div>
+        </div>
+
+        <!-- Primary Playback Controls -->
+        <div class="player-controls">
+          <button class="control-btn secondary" id="shuffleBtn" title="Shuffle (S)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+          </button>
+
+          <button class="control-btn media-skip" id="prevBtn" title="Previous Track (Prev)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+            </svg>
+          </button>
+
+          <button class="control-btn play-pause-btn" id="playPauseBtn" title="Play / Pause">
+            <!-- Play SVG -->
+            <svg class="play-icon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <!-- Pause SVG -->
+            <svg class="pause-icon hidden" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+
+          <button class="control-btn media-skip" id="nextBtn" title="Next Track (Next)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6v12l8.5-6zm11 0h-2v12h2z"/>
+            </svg>
+          </button>
+
+          <button class="control-btn secondary repeat-btn" id="repeatBtn" title="Repeat (R) — Off / Repeat All / Repeat One">
+            <!-- Repeat All icon -->
+            <svg class="repeat-all-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            <!-- Repeat One badge "1" label -->
+            <span class="repeat-one-badge">1</span>
+          </button>
+        </div>
+
+        <!-- Volume Bar & Audio Spectrum Visualizer Bar -->
+        <div class="bottom-controls-bar">
+          <div class="volume-container">
+            <button class="volume-mute-btn" id="muteBtn" title="Mute / Unmute">
+              <div class="vol-icon-container">
+                <!-- Muted Icon (0%) -->
+                <svg class="vol-icon vol-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <line x1="22" y1="9" x2="16" y2="15"></line>
+                  <line x1="16" y1="9" x2="22" y2="15"></line>
+                </svg>
+                <!-- Low Volume Icon (<= 20%) -->
+                <svg class="vol-icon vol-low" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                </svg>
+                <!-- Medium Volume Icon (21% - 60%) -->
+                <svg class="vol-icon vol-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <!-- High Volume Icon (> 60%) -->
+                <svg class="vol-icon vol-high active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+              </div>
+            </button>
+            <div class="volume-slider-wrapper">
+              <div class="volume-slider-track" id="volumeTrack">
+                <div class="volume-slider-fill" id="volumeFill" style="width: 80%;"></div>
+                <input type="range" class="volume-range-input" id="volumeRange" min="0" max="100" value="80">
+              </div>
+            </div>
+            <span class="volume-value-text" id="volumeValue">80%</span>
+          </div>
+
+          <!-- Equalizer Spectrum Indicator -->
+          <div class="equalizer-bars" id="equalizerVisualizer">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+            <span class="bar bar-3"></span>
+            <span class="bar bar-4"></span>
+            <span class="bar bar-5"></span>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcut Hints Strip -->
+        <div class="kbd-hints" id="kbdHints">
+          <span class="kbd-hint"><kbd>Space</kbd> Play/Pause</span>
+          <span class="kbd-hint"><kbd>←</kbd><kbd>→</kbd> Skip</span>
+          <span class="kbd-hint"><kbd>M</kbd> Mute</span>
+          <span class="kbd-hint"><kbd>S</kbd> Shuffle</span>
+          <span class="kbd-hint"><kbd>R</kbd> Repeat</span>
+          <span class="kbd-hint"><kbd>F</kbd> Favorite</span>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Playlist Panel -->
+      <aside class="playlist-card">
+        
+        <div class="playlist-header">
+          <div class="playlist-title-group">
+            <h2 class="playlist-title">Featured Queue</h2>
+            <span class="playlist-count" id="playlistCount">5 Songs</span>
+          </div>
+
+          <div class="playlist-tabs">
+            <button class="tab-btn active">All</button>
+            <button class="tab-btn">Favorites</button>
+            <button class="tab-btn">Recent</button>
+          </div>
+        </div>
+
+        <!-- Playlist Tracks List (5 Songs) -->
+        <div class="playlist-items-container" id="playlistItems">
+          
+          <!-- Song 1 -->
+          <div class="playlist-item active" data-index="0">
+            <div class="item-left">
+              <div class="item-thumb-wrapper">
+                <img src="assets/album1.png" alt="Midnight City Lights" class="item-thumb">
+                <div class="thumb-playing-overlay">
+                  <div class="mini-equalizer">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="thumb-play-overlay">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="item-details">
+                <h4 class="item-title">Midnight City Lights</h4>
+                <p class="item-artist">Neon Dreams ft. Synthia</p>
+                <span class="item-genre-tag">Synthwave</span>
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-duration">00:15</span>
+              <button class="item-favorite-btn active" title="Liked">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.23l-1.06-1.06a5.5 5.5 0 0 1-7.78-7.78l1.06-1.06L12 3.67l7.78 7.78 1.06 1.06a5.5 5.5 0 0 1-7.78 7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song 2 -->
+          <div class="playlist-item" data-index="1">
+            <div class="item-left">
+              <div class="item-thumb-wrapper">
+                <img src="assets/album2.png" alt="Celestial Drift" class="item-thumb">
+                <div class="thumb-playing-overlay">
+                  <div class="mini-equalizer">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="thumb-play-overlay">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="item-details">
+                <h4 class="item-title">Celestial Drift</h4>
+                <p class="item-artist">Astral Waves</p>
+                <span class="item-genre-tag">Ambient Lofi</span>
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-duration">00:15</span>
+              <button class="item-favorite-btn" title="Like">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song 3 -->
+          <div class="playlist-item" data-index="2">
+            <div class="item-left">
+              <div class="item-thumb-wrapper">
+                <img src="assets/album3.png" alt="Cybernetic Pulse" class="item-thumb">
+                <div class="thumb-playing-overlay">
+                  <div class="mini-equalizer">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="thumb-play-overlay">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="item-details">
+                <h4 class="item-title">Cybernetic Pulse</h4>
+                <p class="item-artist">Vektor 99</p>
+                <span class="item-genre-tag">Cyberpunk</span>
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-duration">00:15</span>
+              <button class="item-favorite-btn" title="Like">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song 4 -->
+          <div class="playlist-item" data-index="3">
+            <div class="item-left">
+              <div class="item-thumb-wrapper">
+                <img src="assets/album4.png" alt="Solar Flares" class="item-thumb">
+                <div class="thumb-playing-overlay">
+                  <div class="mini-equalizer">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="thumb-play-overlay">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="item-details">
+                <h4 class="item-title">Solar Flares</h4>
+                <p class="item-artist">Heliosphere</p>
+                <span class="item-genre-tag">Deep House</span>
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-duration">00:15</span>
+              <button class="item-favorite-btn" title="Like">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Song 5 -->
+          <div class="playlist-item" data-index="4">
+            <div class="item-left">
+              <div class="item-thumb-wrapper">
+                <img src="assets/album5.png" alt="Starlight Echoes" class="item-thumb">
+                <div class="thumb-playing-overlay">
+                  <div class="mini-equalizer">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="thumb-play-overlay">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="item-details">
+                <h4 class="item-title">Starlight Echoes</h4>
+                <p class="item-artist">Luminance</p>
+                <span class="item-genre-tag">Synthpop</span>
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="item-duration">00:15</span>
+              <button class="item-favorite-btn" title="Like">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Playlist Footer Quick Stats -->
+        <div class="playlist-footer">
+          <div class="now-playing-badge">
+            <span class="pulse-dot"></span>
+            <span id="nowPlayingText">Now Playing: Track 1 of 5</span>
+          </div>
+        </div>
+
+        <!-- Recently Played Section -->
+        <div class="recently-played-section">
+          <div class="recently-played-header">
+            <span class="recently-played-title">Recently Played</span>
+            <button class="recently-clear-btn" id="recentlyClearBtn" title="Clear history">Clear</button>
+          </div>
+          <ul class="recently-played-list" id="recentlyPlayedList">
+            <li class="recently-empty">Start playing music to build your history.</li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+  <!-- ─── Mini Player (visible on scroll) ─── -->
+  <div class="mini-player" id="miniPlayer" role="complementary" aria-label="Mini Player">
+    <img class="mini-art" id="miniArt" src="assets/album1.png" alt="">
+    <div class="mini-track-info">
+      <span class="mini-title" id="miniTitle">Midnight City Lights</span>
+      <span class="mini-artist" id="miniArtist">Neon Dreams ft. Synthia</span>
+    </div>
+    <div class="mini-controls">
+      <button class="mini-btn" id="miniPrev" title="Previous">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </button>
+      <button class="mini-btn mini-play" id="miniPlay" title="Play / Pause">
+        <svg class="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="pause-icon hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+      <button class="mini-btn" id="miniNext" title="Next">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6v12l8.5-6zm11 0h-2v12h2z"/></svg>
+      </button>
+      <button class="mini-btn mini-close" id="miniClose" title="Back to Player">✕</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

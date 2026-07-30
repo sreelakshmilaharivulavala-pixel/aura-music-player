@@ -1,0 +1,26 @@
+# Byte-order mark and other common files
+*.log
+*.tmp
+*.swp
+*.DS_Store
+Thumbs.db
+
+# Node (if ever used)
+node_modules/
+npm-debug.log*
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code settings
+.vscode/
+
+# Editor backup files
+*~
+*.bak
+
+# OS files
+.DS_Store
+Desktop.ini
